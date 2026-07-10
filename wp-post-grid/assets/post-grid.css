@@ -1,0 +1,128 @@
+/**
+ * WP Post Grid styles
+ * Matches a clean card layout: featured image, "Pinned" badge, bold title.
+ * Author name and date are intentionally not rendered.
+ */
+
+.wpg-grid {
+	display: grid;
+	gap: 24px;
+	grid-template-columns: 1fr;
+	margin: 0 auto;
+	max-width: 720px;
+	padding: 8px 0;
+	box-sizing: border-box;
+}
+
+.wpg-grid.wpg-cols-2 { grid-template-columns: repeat(2, 1fr); max-width: 1024px; }
+.wpg-grid.wpg-cols-3 { grid-template-columns: repeat(3, 1fr); max-width: 1200px; }
+.wpg-grid.wpg-cols-4 { grid-template-columns: repeat(4, 1fr); max-width: 1320px; }
+
+/* Card ------------------------------------------------------------------ */
+.wpg-card {
+	background: #ffffff;
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08), 0 8px 24px rgba(16, 24, 40, 0.06);
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+	display: flex;
+	flex-direction: column;
+}
+
+.wpg-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 2px 6px rgba(16, 24, 40, 0.12), 0 14px 34px rgba(16, 24, 40, 0.10);
+}
+
+/* Media / featured image ------------------------------------------------ */
+.wpg-media {
+	position: relative;
+	display: block;
+	line-height: 0;
+	aspect-ratio: 16 / 9;
+	background: #0b1220;
+	overflow: hidden;
+}
+
+.wpg-thumb {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.wpg-thumb--placeholder {
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+}
+
+/* Pinned badge ---------------------------------------------------------- */
+.wpg-pinned-badge {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 14px 7px 11px;
+	background: #2f80ed;
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1;
+	border-radius: 999px;
+	box-shadow: 0 2px 8px rgba(47, 128, 237, 0.45);
+	z-index: 2;
+}
+
+.wpg-pin-icon {
+	display: block;
+	transform: rotate(45deg);
+	color: #ffd24d;
+}
+
+.wpg-pinned-text { display: inline-block; }
+
+/* Body / title ---------------------------------------------------------- */
+.wpg-body {
+	padding: 18px 18px 22px;
+}
+
+.wpg-title {
+	margin: 0;
+	font-size: 22px;
+	line-height: 1.32;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.wpg-title a {
+	color: #0f172a;
+	text-decoration: none;
+}
+
+.wpg-title a:hover {
+	color: #2f80ed;
+}
+
+.wpg-empty {
+	text-align: center;
+	color: #64748b;
+	padding: 24px;
+}
+
+/* Responsive collapse --------------------------------------------------- */
+@media (max-width: 900px) {
+	.wpg-grid.wpg-cols-3,
+	.wpg-grid.wpg-cols-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+	.wpg-grid,
+	.wpg-grid.wpg-cols-2,
+	.wpg-grid.wpg-cols-3,
+	.wpg-grid.wpg-cols-4 { grid-template-columns: 1fr; }
+
+	.wpg-title { font-size: 20px; }
+}
