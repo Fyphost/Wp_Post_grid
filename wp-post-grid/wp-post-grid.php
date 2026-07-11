@@ -3,7 +3,7 @@
  * Plugin Name:       WP Post Grid
  * Plugin URI:        https://github.com/Fyphost/Wp_Post_grid
  * Description:       A responsive post grid with a "Pinned" badge for sticky posts. Displays featured image and title only (no author name or date).
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            Fyphost
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // No direct access.
 }
 
-define( 'WP_POST_GRID_VERSION', '1.0.0' );
+define( 'WP_POST_GRID_VERSION', '1.0.1' );
 define( 'WP_POST_GRID_URL', plugin_dir_url( __FILE__ ) );
 define( 'WP_POST_GRID_PATH', plugin_dir_path( __FILE__ ) );
 
